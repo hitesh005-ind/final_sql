@@ -89,20 +89,20 @@ INSERT INTO Enrollments VALUES
 
 
 
--- CREATE
+
 INSERT INTO Students
 VALUES (6,'Sara','Ali','sara@gmail.com',
 '2003-02-20','2024-08-01');
 
--- READ
+
 SELECT * FROM Students;
 
--- UPDATE
+
 UPDATE Students
 SET Email='john123@gmail.com'
 WHERE StudentID=1;
 
--- DELETE
+
 DELETE FROM Students
 WHERE StudentID=6;
 
@@ -254,25 +254,20 @@ FROM Students;
 
 
 
--- ORDER BY
-
 SELECT *
 FROM Students
 ORDER BY LastName ASC;
 
--- WHERE
 
 SELECT *
 FROM Students
 WHERE FirstName='John';
 
--- STRING FUNCTIONS
 
 SELECT UPPER(FirstName) AS UpperName,
 LOWER(LastName) AS LowerName
 FROM Students;
 
--- DATE FUNCTIONS
 
 SELECT CURDATE() AS TodayDate;
 
@@ -280,7 +275,7 @@ SELECT StudentID,
 DATEDIFF(CURDATE(),EnrollmentDate) AS DaysEnrolled
 FROM Students;
 
--- AGGREGATE FUNCTIONS
+
 
 SELECT COUNT(*) AS TotalStudents FROM Students;
 
@@ -292,14 +287,13 @@ SELECT AVG(Credits) AS AvgCredits FROM Courses;
 
 SELECT SUM(Credits) AS TotalCredits FROM Courses;
 
--- GROUP BY
+
 
 SELECT DepartmentID,
 COUNT(*) AS TotalCourses
 FROM Courses
 GROUP BY DepartmentID;
 
--- HAVING
 
 SELECT DepartmentID,
 COUNT(*) AS TotalCourses
@@ -307,7 +301,6 @@ FROM Courses
 GROUP BY DepartmentID
 HAVING COUNT(*) >= 1;
 
--- RIGHT JOIN
 
 SELECT c.CourseName,
 e.StudentID
@@ -315,29 +308,24 @@ FROM Enrollments e
 RIGHT JOIN Courses c
 ON e.CourseID=c.CourseID;
 
--- DISTINCT
 
 SELECT DISTINCT DepartmentID
 FROM Courses;
 
--- LIKE
 
 SELECT *
 FROM Students
 WHERE FirstName LIKE 'J%';
 
--- BETWEEN
 
 SELECT *
 FROM Courses
 WHERE Credits BETWEEN 3 AND 4;
 
--- IN
 
 SELECT *
 FROM Courses
 WHERE DepartmentID IN (1,2);
 
 
--- END OF PROJECT
 
